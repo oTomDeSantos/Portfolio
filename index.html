@@ -59,6 +59,7 @@
 
   /* ===== Tokens ===== */
   :root{
+    color-scheme: light;
     --blue-900: #0a1550;
     --blue-800: #10207a;
     --blue-700: #1633c2;
@@ -71,11 +72,29 @@
     --white: #ffffff;
     --line: #e4e6f2;
     --shadow: 0 20px 50px -20px rgba(16, 20, 43, 0.18);
+    --header-bg: rgba(244,245,250,.78);
     --radius-lg: 28px;
     --radius-md: 18px;
     --radius-sm: 12px;
     --font-display: "Sora", sans-serif;
     --font-body: "Inter", sans-serif;
+  }
+
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --blue-900: #e8edff;
+    --blue-800: #bac7ff;
+    --blue-700: #7d96ff;
+    --blue-600: #4f78ff;
+    --pink: #ff5ea8;
+    --pink-soft: #ff93c2;
+    --ink: #f5f7ff;
+    --ink-soft: #9ca8c8;
+    --paper: #060b16;
+    --white: #0f172a;
+    --line: #20304b;
+    --shadow: 0 20px 50px -20px rgba(2, 6, 23, 0.75);
+    --header-bg: rgba(6, 11, 22, 0.82);
   }
 
   *,*::before,*::after{ box-sizing: border-box; }
@@ -89,6 +108,7 @@
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color .25s ease, color .25s ease;
   }
 
   img{ max-width: 100%; display:block; }
@@ -188,9 +208,9 @@
     position: sticky;
     top:0;
     z-index: 100;
-    background: rgba(244,245,250,.78);
+    background: var(--header-bg);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(16,20,43,.06);
+    border-bottom: 1px solid var(--line);
 
     .header-row{
       display:flex;
@@ -241,6 +261,30 @@
     }
 
     .header-cta{ @media (max-width: 900px){ display:none; } }
+
+    .header-actions{
+      display:flex;
+      align-items:center;
+      gap: .75rem;
+    }
+
+    .theme-toggle{
+      width:42px; height:42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      box-shadow: 0 8px 18px -10px rgba(16,20,43,.25);
+
+      &:hover{ transform: translateY(-2px); }
+
+      span{ font-size: 1rem; line-height:1; }
+    }
 
     .burger{
       display:none;
@@ -293,11 +337,12 @@
 
     .hero-blob{
       position:absolute;
-      inset: 0 auto 0 0;
+      inset: 0 0 0 auto;
       width: min(30vw, 420px);
       height: 100%;
       z-index:0;
       pointer-events:none;
+      opacity: .95;
 
       @media (max-width: 900px){ display:none; }
     }
@@ -767,12 +812,18 @@
       <a href="#contato">Contato</a>
     </nav>
 
-    <a href="#contato" class="btn btn--outline header-cta">
-      Vamos conversar
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg>
-    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+        <span id="themeToggleIcon" aria-hidden="true">☀️</span>
+      </button>
 
-    <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span></button>
+      <a href="#contato" class="btn btn--outline header-cta">
+        Vamos conversar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu"><span></span></button>
+    </div>
   </div>
 
   <div class="mobile-nav container" id="mobileNav">
@@ -786,7 +837,7 @@
 
 <section class="hero" id="inicio">
   <div class="hero-blob" aria-hidden="true">
-    <svg viewBox="0 0 420 900" preserveAspectRatio="none" width="100%" height="100%">
+    <svg viewBox="0 0 420 900" preserveAspectRatio="none" width="100%" height="100%" style="transform: scaleX(-1);">
       <defs>
         <linearGradient id="blobGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#1633c2"/>
@@ -848,29 +899,7 @@
         </div>
       </div>
     </div>
-
-    <div class="hero-visual reveal">
-      <div class="shoe-card">
-        <svg viewBox="0 0 480 400" width="100%" height="100%">
-          <defs>
-            <linearGradient id="soleGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#dfe3f0"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="240" cy="330" rx="200" ry="26" fill="#0a1550" opacity="0.06"/>
-          <path d="M40 300 C 60 220 90 170 150 140 C 210 110 300 105 360 130 C 410 150 440 190 445 240 C 448 270 430 290 400 300 C 320 320 120 320 60 315 Z" fill="url(#soleGrad)" stroke="#c9cede" stroke-width="2"/>
-          <path d="M90 260 C 130 190 190 150 260 145 C 320 141 370 165 395 205" fill="none" stroke="#1a3fe0" stroke-width="26" stroke-linecap="round" opacity="0.92"/>
-          <path d="M90 260 C 130 190 190 150 260 145 C 320 141 370 165 395 205" fill="none" stroke="#ff2e8c" stroke-width="4" stroke-linecap="round"/>
-          <g stroke="#b9c0d6" stroke-width="2">
-            <path d="M150 175 v90"/><path d="M175 165 v100"/><path d="M200 158 v110"/>
-            <path d="M225 152 v116"/><path d="M250 150 v118"/><path d="M275 152 v116"/>
-          </g>
-          <circle cx="330" cy="185" r="6" fill="#0a1550"/>
-          <path d="M20 300 h60 v18 c0 8 -8 12 -18 12 H30 c-10 0 -10 -14 -10 -30Z" fill="#0a1550"/>
-        </svg>
-      </div>
-    </div>
+   
   </div>
 </section>
 
@@ -1091,5 +1120,42 @@
   revealEls.forEach(el => io.observe(el));
 </script>
 
+<script>
+  (function () {
+    const STORAGE_KEY = 'portfolio-theme';
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeToggleIcon');
+
+    const getPreferredTheme = () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        return savedTheme;
+      }
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+
+    const applyTheme = (theme) => {
+      root.setAttribute('data-theme', theme);
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+        toggle.setAttribute('aria-label', theme === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+      }
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+      localStorage.setItem(STORAGE_KEY, theme);
+    };
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(currentTheme);
+      });
+    }
+
+    applyTheme(getPreferredTheme());
+  })();
+</script>
 </body>
 </html>
