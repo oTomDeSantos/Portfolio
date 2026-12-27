@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom Santos | Desenvolvedor .NET e TypeScript</title>
+<meta name="description" content="Currículo de Tom Santos, desenvolvedor full stack: .NET, C#, TypeScript, Angular, React e Vue.">
+<meta property="og:title" content="Tom Santos | Desenvolvedor .NET e TypeScript">
+<meta property="og:description" content="Experiência, projetos e stack de Tom Santos.">
+<script>
+(() => {
+  let t, l;
+  try { t = localStorage.getItem('portfolio-theme'); l = localStorage.getItem('cv-lang'); } catch {}
+  const d = document.documentElement;
+  d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  d.lang = l || (navigator.language.startsWith('pt') ? 'pt-BR' : 'en');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* ===== Tokens ===== */
+:root {
+  color-scheme: light;
+  --blue-900: #0a1550;
+  --blue-800: #10207a;
+  --blue-700: #1916D9;
+  --blue-600: #1a3fe0;
+  --ultrassonic-blue: #3316d9;
+  --blue: #1633c2;
+  --accent: #1916D9;
+  --pink: var(--accent); /* alias para páginas antigas */
+  --pink-soft: #6f6dee;
+  --ink: #10142b;
+  --ink-soft: #565b74;
+  --sunflower-gold: #f9b318;
+  --light-blue: #7ad7f0;
+  --paper: #f4f5fa;
+  --white: #ffffff;
+  --line: #e4e6f2;
+  --shadow: 0 20px 50px -20px rgba(16, 20, 43, 0.18);
+  --header-bg: rgba(244, 245, 250, 0.78);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --blue-900: #e8edff;
+  --blue-800: #B3CDFD;
+  --blue-700: #1916D9;
+  --blue-600: #759FFF;
+  /* --blue-600: #4f78ff; */
+  --cornflower-blue: #759FFF;
+  --sunflower-gold: #f9b318;
+  --light-blue: #7ad7f0;
+  --ink: #f5f7ff;
+  --ink-soft: #9ca8c8;
+  --paper: #060b16;
+  --white: #0f172a;
+  --line: #20304b;
+  --shadow: 0 20px 50px -20px rgba(2, 6, 23, 0.75);
+  --header-bg: rgba(6, 11, 22, 0.82);
+}
+</style>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.65 var(--font-body); color: var(--ink); background: var(--paper); }
+:lang(pt-BR) [lang="en"], :root:lang(en) [lang="pt-BR"] { display: none; }
+a { color: var(--blue-600); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 3px; }
+.wrap { max-width: 1040px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
+header { position: sticky; top: 0; z-index: 10; background: var(--header-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: .75rem; }
+.brand { margin-right: auto; font: 800 1.1rem var(--font-display); text-decoration: none; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: var(--ink-soft); font-weight: 600; text-decoration: none; }
+nav a[aria-current] { color: var(--blue-600); }
+button, .btn { font: 600 .9rem var(--font-body); padding: .55rem 1rem; border-radius: var(--radius-sm); border: 1.5px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; text-decoration: none; }
+.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+nav a[aria-current] { border-bottom: 3px solid var(--accent); }
+h1::after { content: ""; display: block; width: 4rem; height: 6px; margin-top: .75rem; background: var(--accent); }
+#menu { display: none; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--blue-900); margin: 0; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 800; letter-spacing: -.03em; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+.hero { padding-block: 4rem 3rem; }
+.role { font: 600 clamp(1.15rem, 2.5vw, 1.5rem)/1.4 var(--font-display); margin: .75rem 0; }
+p { margin: .5rem 0; max-width: 65ch; }
+.muted { color: var(--ink-soft); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+section.row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2rem; padding-block: 3rem; border-top: 1px solid var(--line); scroll-margin-top: 4rem; }
+.rail { list-style: none; margin: 0; padding: 0; }
+.rail li { position: relative; padding: 0 0 2rem 1.75rem; border-left: 2px solid var(--line); }
+.rail li:last-child { border-color: transparent; padding-bottom: 0; }
+.rail li::before { content: ""; position: absolute; left: -8px; top: .2rem; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 3px solid var(--blue-600); }
+.rail li:first-child::before { background: var(--accent); border-color: var(--accent); }
+.when { color: var(--ink-soft); font-size: .9rem; margin: .25rem 0; }
+dl { margin: 0; display: grid; gap: 1.25rem; }
+dt { font-weight: 600; }
+dd { margin: 0; color: var(--ink-soft); }
+footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--ink-soft); font-size: .9rem; }
+#skills dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+#skills dl > div { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 1.4rem; }
+#skills dt { font-family: var(--font-display); color: var(--blue-900); margin-bottom: .5rem; }
+@media (max-width: 720px) {
+  #menu { display: block; }
+  nav { display: none; order: 9; width: 100%; flex-direction: column; gap: .5rem; }
+  nav.open { display: flex; }
+  section.row { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media print {
+  :root, :root[data-theme="dark"] { --ink: #10142b; --ink-soft: #565b74; --paper: #fff; --white: #fff; --blue-900: #0a1550; --blue-600: #1a3fe0; --line: #e4e6f2; }
+  header, .actions, footer nav { display: none; }
+  body { font-size: 10.5pt; }
+  .hero { padding-block: 0 1rem; }
+  section.row { padding-block: 1rem; }
+  li, dl > div { break-inside: avoid; }
+  #skills dl > div { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Tom Santos</a>
+    <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <button id="lang" aria-label="Mudar idioma / Change language"><span lang="pt-BR">English</span><span lang="en">Português</span></button>
+    <button id="theme"><span lang="pt-BR">Tema</span><span lang="en">Theme</span></button>
+    <nav id="nav">
+      <a href="index.html#inicio"><span lang="pt-BR">Início</span><span lang="en">Home</span></a>
+      <a href="index.html#sobre"><span lang="pt-BR">Sobre</span><span lang="en">About</span></a>
+      <a href="index.html#projetos"><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></a>
+      <a href="cv.html" aria-current="page">CV</a>
+      <a href="index.html#contato"><span lang="pt-BR">Contato</span><span lang="en">Contact</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Tom Santos</h1>
+    <p class="role"><span lang="pt-BR">Desenvolvedor full stack .NET e TypeScript</span><span lang="en">Full stack .NET and TypeScript developer</span></p>
+    <p lang="pt-BR">Construo aplicações web e APIs REST com arquitetura em camadas, código fácil de manter e foco em produção. Trabalho com desenvolvimento desde 2021, em Santos, Brasil.</p>
+    <p lang="en">I build web applications and REST APIs with layered architecture, maintainable code and a focus on production. Developing since 2021, based in Santos, Brazil.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:tomlascor@gmail.com"><span lang="pt-BR">Enviar e-mail</span><span lang="en">Email me</span></a>
+      <button id="print"><span lang="pt-BR">Salvar em PDF</span><span lang="en">Save as PDF</span></button>
+      <a class="btn" href="https://linkedin.com/in/otomdesantos">linkedin.com/in/otomdesantos</a>
+      <a class="btn" href="https://github.com/otomdesantos">github.com/otomdesantos</a>
+    </div>
+  </div>
+
+  <section class="row" id="experiencia">
+    <h2><span lang="pt-BR">Experiência</span><span lang="en">Experience</span></h2>
+    <div>
+      <ul class="rail">
+        <li>
+          <h3>Software Developer, FCamara</h3>
+          <p class="when"><span lang="pt-BR">Abril de 2026 até hoje</span><span lang="en">April 2026 to present</span></p>
+          <!-- TODO: confirme o cargo e descreva suas entregas na FCamara -->
+        </li>
+        <li>
+          <!-- TODO: informe o mês de saída -->
+          <h3>Junior Software Developer, MSC</h3>
+          <p class="when"><span lang="pt-BR">Abril de 2024 a 2026</span><span lang="en">April 2024 to 2026</span></p>
+          <!-- TODO: troque por 3 ou 4 entregas reais: contexto, o que você fez e o efeito -->
+          <p lang="pt-BR">Desenvolvimento e manutenção de sistemas financeiros e logísticos com .NET, Angular e SQL Server: APIs REST, objetos de banco, módulos de frontend, pipelines de CI/CD no Azure DevOps e aplicações legadas em .NET Framework.</p>
+          <p lang="en">Development and maintenance of financial and logistics systems with .NET, Angular and SQL Server: REST APIs, database objects, frontend modules, Azure DevOps CI/CD pipelines and legacy .NET Framework applications.</p>
+        </li>
+        <li>
+          <h3>Software Developer Trainee, MSC</h3>
+          <p class="when"><span lang="pt-BR">Março de 2023 a março de 2024</span><span lang="en">March 2023 to March 2024</span></p>
+        </li>
+        <li>
+          <h3>Software Development Apprentice, MSC</h3>
+          <p class="when"><span lang="pt-BR">Outubro de 2021 a janeiro de 2023</span><span lang="en">October 2021 to January 2023</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row" id="projetos">
+    <h2><span lang="pt-BR">Projetos</span><span lang="en">Projects</span></h2>
+    <!-- TODO: liste aqui 2 ou 3 projetos com link para o código ou a demo -->
+    <p><a href="index.html#projetos"><span lang="pt-BR">Ver projetos no portfólio</span><span lang="en">See projects in my portfolio</span></a></p>
+  </section>
+
+  <section class="row" id="skills">
+    <h2><span lang="pt-BR">Tecnologias</span><span lang="en">Skills</span></h2>
+    <dl>
+      <div><dt>Backend</dt><dd>C#, .NET 6 / 8, ASP.NET MVC, REST APIs, Clean Architecture, DTOs</dd></div>
+      <div><dt>Frontend</dt><dd>TypeScript, Angular, PrimeNG, Angular Material, React 19, Vue 3</dd></div>
+      <div><dt><span lang="pt-BR">Dados</span><span lang="en">Data</span></dt><dd>SQL Server, PostgreSQL</dd></div>
+      <div><dt>Cloud / DevOps</dt><dd>AWS (EKS, S3, ECR, RDS, SQS, SNS, Secrets Manager), Azure DevOps, CI/CD, Azure API Management, Docker, Kubernetes, IIS, Git</dd></div>
+    </dl>
+  </section>
+
+  <section class="row" id="formacao">
+    <h2><span lang="pt-BR">Formação</span><span lang="en">Education</span></h2>
+    <dl>
+      <!-- TODO: informar conclusão (ou nova previsão) -->
+      <div><dt><span lang="pt-BR">Engenharia de Computação</span><span lang="en">Computer Engineering</span></dt><dd>UNIVESP, <span lang="pt-BR">início em 2021</span><span lang="en">started 2021</span></dd></div>
+      <div><dt><span lang="pt-BR">Bacharelado em Tecnologia da Informação (ênfase em IoT)</span><span lang="en">Bachelor of Information Technology (IoT emphasis)</span></dt><dd><span lang="pt-BR">Concluído durante a Engenharia de Computação</span><span lang="en">Completed during the Computer Engineering program</span></dd></div>
+      <div><dt><span lang="pt-BR">Programa de aprendizagem em TI</span><span lang="en">IT Apprenticeship Program</span></dt><dd>CAMPS Santos, 2021–2022</dd></div>
+      <!-- TODO: adicionar idiomas com o nível real, ex.: inglês -->
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span lang="pt-BR">Atualizado em dezembro de 2026</span><span lang="en">Updated December 2026</span></div>
+</footer>
+
+<script>
+const root = document.documentElement, $ = id => document.getElementById(id);
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+$('theme').onclick = () => save('portfolio-theme', root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark');
+$('lang').onclick = () => save('cv-lang', root.lang = root.lang === 'en' ? 'pt-BR' : 'en');
+$('menu').onclick = e => e.currentTarget.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+$('print').onclick = () => print();
+addEventListener('storage', e => { if (e.key === 'portfolio-theme' && e.newValue) root.dataset.theme = e.newValue; });
+</script>
+</body>
+</html>
